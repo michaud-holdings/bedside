@@ -1,0 +1,19 @@
+name: CI
+# BedsideKit is pure Swift with no Apple frameworks, so it builds and tests on
+# Linux: ordinary minutes, not the 10x macOS ones. The app target is built in
+# Xcode on the Mac.
+on:
+  push:
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test
